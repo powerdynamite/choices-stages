@@ -1,5 +1,7 @@
 # Choices Stages PCF Component
 
+> **Fluent UI v9 revamp:** the `sourcecode` folder now holds **Choices Stages 2.0**, a rebuild of this control on Fluent UI v9 with steps, buttons and list layouts, progress, option colours, keyboard support and field security. Setup, properties and upgrade notes are in [sourcecode/README.md](sourcecode/README.md). The rest of this page and the solution in `solution/` describe the original version.
+
 ## Overview
 
 The Choices Stages PCF (PowerApps Component Framework) component enhances the user experience in Microsoft Dynamics 365 and Power Apps environments by providing an interactive control for selecting and updating a choice field associated with a record.

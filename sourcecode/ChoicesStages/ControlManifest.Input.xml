@@ -1,54 +1,40 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <manifest>
-  <control namespace="ShaheerAhmad" constructor="ChoicesStages" version="1.0.0" display-name-key="ChoicesStages" description-key="Choices Stages PCF Control" control-type="standard" >
-    <!--external-service-usage node declares whether this 3rd party PCF control is using external service or not, if yes, this control will be considered as premium and please also add the external domain it is using.
-    If it is not using any external service, please set the enabled="false" and DO NOT add any domain below. The "enabled" will be false by default.
-    Example1:
-      <external-service-usage enabled="true">
-        <domain>www.Microsoft.com</domain>
-      </external-service-usage>
-    Example2:
-      <external-service-usage enabled="false">
-      </external-service-usage>
-    -->
-    <external-service-usage enabled="false">
-      <!--UNCOMMENT TO ADD EXTERNAL DOMAINS
-      <domain></domain>
-      <domain></domain>
-      -->
-    </external-service-usage>
-    <!-- property node identifies a specific, configurable piece of data that the control expects from CDS -->
-    <property name="Choice" display-name-key="Choice" description-key="Choice" of-type="OptionSet" usage="bound" required="true" />
-    <!--
-      Property node's of-type attribute can be of-type-group attribute.
-      Example:
-      <type-group name="numbers">
-        <type>Whole.None</type>
-        <type>Currency</type>
-        <type>FP</type>
-        <type>Decimal</type>
-      </type-group>
-      <property name="sampleProperty" display-name-key="Property_Display_Key" description-key="Property_Desc_Key" of-type-group="numbers" usage="bound" required="true" />
-    -->
+  <control namespace="PcfRevamp" constructor="ChoicesStages" version="2.0.0"
+           display-name-key="Control_Name" description-key="Control_Desc"
+           control-type="virtual">
+
+    <!-- Same name as the original: the choice (option set) field -->
+    <property name="Choice" display-name-key="Choice_Name" description-key="Choice_Desc"
+              of-type="OptionSet" usage="bound" required="true" />
+
+    <property name="layout" display-name-key="Layout_Name" description-key="Layout_Desc"
+              of-type="Enum" usage="input" required="false" default-value="steps">
+      <value name="steps" display-name-key="Layout_Steps">steps</value>
+      <value name="buttons" display-name-key="Layout_Buttons">buttons</value>
+      <value name="list" display-name-key="Layout_List">list</value>
+    </property>
+
+    <property name="progress" display-name-key="Progress_Name" description-key="Progress_Desc"
+              of-type="Enum" usage="input" required="false" default-value="yes">
+      <value name="yes" display-name-key="Option_Yes">yes</value>
+      <value name="no" display-name-key="Option_No">no</value>
+    </property>
+
+    <property name="useColors" display-name-key="Colors_Name" description-key="Colors_Desc"
+              of-type="Enum" usage="input" required="false" default-value="no">
+      <value name="no" display-name-key="Option_No">no</value>
+      <value name="yes" display-name-key="Option_Yes">yes</value>
+    </property>
+
+    <property name="hiddenValues" display-name-key="Hidden_Name" description-key="Hidden_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+
     <resources>
-      <code path="index.ts" order="1"/>
-      <css path="css/choices-stages.css" order="1" />
-      <!-- UNCOMMENT TO ADD MORE RESOURCES
-      <css path="css/ChoicesStages.css" order="1" />
+      <code path="index.ts" order="1" />
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
       <resx path="strings/ChoicesStages.1033.resx" version="1.0.0" />
-      -->
     </resources>
-    <!-- UNCOMMENT TO ENABLE THE SPECIFIED API-->
-    <!-- <feature-usage> -->
-      <!-- <uses-feature name="Device.captureAudio" required="true" />
-      <uses-feature name="Device.captureImage" required="true" />
-      <uses-feature name="Device.captureVideo" required="true" />
-      <uses-feature name="Device.getBarcodeValue" required="true" />
-      <uses-feature name="Device.getCurrentPosition" required="true" />
-      <uses-feature name="Device.pickFile" required="true" />
-      <uses-feature name="Utility" required="true" /> -->
-      <!-- <uses-feature name="WebAPI" required="true" />
-    </feature-usage> -->
-    
   </control>
 </manifest>
